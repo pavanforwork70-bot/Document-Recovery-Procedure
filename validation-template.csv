@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"Backup created, active file loss simulated, restored file matches original SHA-256 and all 24 records.",Restored 24 records cleanly; SHA-256 verified (005bd74e0545...),PASS,practice-data.csv -> recovery_test.py (backup -> delete -> restore -> SHA-256 verify)
+T02,Missing or empty input,Missing backup file and blank storage_gb field are rejected cleanly without silently defaulting to 0.,Missing backup: Restore aborted: backup file 'does-not-exist.backup.csv' is missing; Blank field: Row 1: Missing or empty value for 'storage_gb',PASS,Synthetic missing-backup & blank-field tests in recovery_test.py
+T03,Constraint violation,Corrupted/tampered backup fails SHA-256 integrity check and is blocked from restoring.,"Restore blocked: SHA-256 mismatch (expected 005bd74e0545..., got 89c033ae7e5a...)",PASS,Synthetic tampered-backup test in recovery_test.py (extra injected row)

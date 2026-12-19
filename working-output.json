@@ -1,0 +1,16 @@
+{
+  "task": "Task 04 - Document recovery procedure",
+  "baseline_file": "practice-data.csv",
+  "baseline_records": 24,
+  "baseline_sha256": "005bd74e05452f0f2dbb647802de6d5a595df94f0563b528e2295dc3619d7be2",
+  "recovery_targets": {
+    "rpo_simulated": "1 hour (max acceptable data loss window)",
+    "rto_simulated": "15 minutes (target time to restore service)",
+    "integrity_check": "SHA-256 checksum verified before restoring"
+  },
+  "validation_summary": {
+    "T01": "PASS",
+    "T02": "PASS",
+    "T03": "PASS"
+  }
+}
